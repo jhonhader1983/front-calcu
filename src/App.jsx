@@ -9,9 +9,12 @@ function App() {
 
   useEffect(() => {
     fetch("https://back-calcu.onrender.com/api/prices")
-      .then((res) => res.json())
-      .then((data) => setPrices(data.prices))
-      .catch((err) => console.error("Error cargando precios:", err));
+      .then((res) => {
+        if (!res.ok) throw new Error("API offline");
+        return res.json();
+      })
+      .then((data) => setPrices(data.prices || {}))
+      .catch(() => setPrices({})); // ← evita crash
   }, []);
 
   const convert = () => {
@@ -26,17 +29,24 @@ function App() {
     <div className="container">
       <h1>Binance de temu</h1>
 
-      {/* CARDS DE PRECIOS */}
       <div className="crypto-list">
         {Object.entries(prices).map(([name, info]) => (
           <div className="crypto-card" key={name}>
             <div className="crypto-name">{name.toUpperCase()}</div>
-            <div className="crypto-price">${info.usd.toLocaleString()}</div>
+            <div className="crypto-price">
+              ${info.usd.toLocaleString()}
+            </div>
           </div>
         ))}
+
+        {Object.keys(prices).length === 0 && (
+          <div className="crypto-card">
+            <div className="crypto-name">Cargando o backend dormido</div>
+            <div className="crypto-price">—</div>
+          </div>
+        )}
       </div>
 
-      {/* CALCULADORA */}
       <div className="calculator">
         <h2>Calculadora Cripto → USD</h2>
 
