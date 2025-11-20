@@ -8,9 +8,10 @@ function App() {
   const [result, setResult] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:4000/api/prices")
+    fetch("https://back-calcu.onrender.com/api/prices")
       .then((res) => res.json())
-      .then((data) => setPrices(data.prices));
+      .then((data) => setPrices(data.prices))
+      .catch((err) => console.error("Error cargando precios:", err));
   }, []);
 
   const convert = () => {
