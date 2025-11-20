@@ -24,7 +24,7 @@ function App() {
 
   return (
     <div className="container">
-      <h1>Cripto Precios + Calculadora</h1>
+      <h1>Binance de temu</h1>
 
       {/* CARDS DE PRECIOS */}
       <div className="crypto-list">
